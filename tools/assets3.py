@@ -35,12 +35,19 @@ for key in sorted(keys):
 json.dump(cache, open(CACHE, 'w'))
 vid = {}
 if os.path.isdir(VOUT):
+    # Web-Videos aus ~/.claude/tools/web_video.py (07.12.2026): <k>-d.mp4 Desktop, <k>-m.mp4 Handy, bei Loops zusätzlich .av1/.hevc
     for f in sorted(os.listdir(VOUT)):
-        if f.endswith('.mp4') and not f.endswith('-m.mp4'):
-            k = f[:-4]; v = '?v=%d' % int(os.path.getmtime(os.path.join(VOUT, f)))  # V2.85: Version gegen Browser-Cache
+        if f.endswith('-d.mp4'):
+            k = f[:-6]; v = '?v=%d' % int(os.path.getmtime(os.path.join(VOUT, f)))  # Version gegen Browser-Cache
             e = {'d': 'assets/vid/' + f + v}
             if os.path.exists(os.path.join(VOUT, k + '-m.mp4')): e['m'] = 'assets/vid/' + k + '-m.mp4' + v
-            if os.path.exists(os.path.join(VOUT, k + '-poster.jpg')): e['poster'] = 'assets/vid/' + k + '-poster.jpg'
+            if os.path.exists(os.path.join(VOUT, k + '-poster-d.webp')): e['poster'] = 'assets/vid/' + k + '-poster-d.webp'
+            if os.path.exists(os.path.join(VOUT, k + '-poster-m.webp')): e['pm'] = 'assets/vid/' + k + '-poster-m.webp'
+            if os.path.exists(os.path.join(VOUT, k + '-d.av1.mp4')): e['c'] = 1
             vid[k] = e
-open(os.path.join(ROOT, 'site', 'assets', 'js', 'media.js'), 'w').write('window.IMG=' + json.dumps(img) + ';\nwindow.VID=' + json.dumps(vid) + ';\n')
+# Bester Codec je Browser: AV1 -> HEVC -> H.264 (nur Einträge mit c=1, Scroll-Filme bleiben H.264 all-intra)
+PICK = ("(function(){var t=document.createElement('video'),x=t.canPlayType('video/mp4; codecs=\"av01.0.08M.08\"')?'.av1':"
+        "t.canPlayType('video/mp4; codecs=\"hvc1\"')?'.hevc':'';if(!x)return;for(var k in VID){var e=VID[k];if(!e.c)continue;"
+        "e.d=e.d.replace('.mp4',x+'.mp4');if(e.m)e.m=e.m.replace('.mp4',x+'.mp4');}})();\n")
+open(os.path.join(ROOT, 'site', 'assets', 'js', 'media.js'), 'w').write('window.IMG=' + json.dumps(img) + ';\nwindow.VID=' + json.dumps(vid) + ';\n' + PICK)
 print(len(img), 'Bilder,', len(vid), 'Videos')

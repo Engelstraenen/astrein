@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2a0f14">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208">
 </head>
 <body>
 <header class="hdr" id="hdr">
@@ -111,8 +111,8 @@
 </main>
 <footer class="foot" style="padding-top:60px"><div class="cols"><div><a class="logo" href="./"><b class="firma">ASTREIN</b><span>Tischlerei</span></a><p style="margin-top:14px">Demo-Seite einer erfundenen Tischlerei. Lohnwerte echt (Tarif Berlin), Firmenleistungen Beispiel.</p></div><div><a href="./">Die Schublade</a><a href="holz.html">Hölzer</a><a href="planung.html">Planung</a><a href="werkstatt.html">Werkstatt</a></div><div><a href="tag.html">Ein Tag bei uns</a><a href="lernen.html">Was du lernst</a></div></div></footer>
 <div class="demo"><span>Demo · erfundene Tischlerei</span><button id="demoX" aria-label="Hinweis schließen">✕</button></div>
-<script src="assets/js/media.js"></script>
-<script src="assets/js/sub.js"></script>
+<script src="assets/js/media.js?v=20261208"></script>
+<script src="assets/js/sub.js?v=20261208"></script>
 <script>
 const LG=[['1','Helfer, einfachste Arbeiten',12.82],['2','Einfache Arbeiten, angelernt',13.75],['3.1','Geselle ohne Berufserfahrung',14.76],['3.2','Geselle nach 12 Monaten',16.12],['3.3','Geselle · Eckentgelt',16.97],['4','Facharbeit mit Zusatzkenntnissen',18.67],['5','Hochwertige Facharbeit, Teamleitung, Meister ohne Erfahrung',21.21],['6','Spezialkenntnisse: CNC-Fachkraft, Techniker, Meister mit Erfahrung',23.76],['7','Meisterin / Meister mit Berufserfahrung',26.30],['8','Meister mit Leitungsfunktion',29.70]];
 document.getElementById('lt').innerHTML=LG.map(([g,w,s])=>`<tr><td class="mono">EG ${g}</td><td>${w}</td><td class="mono">${s.toFixed(2).replace('.',',')} €</td><td class="mono">${Math.round(s*167.5).toLocaleString('de-DE')} €</td></tr>`).join('');

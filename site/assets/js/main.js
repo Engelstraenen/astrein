@@ -28,7 +28,7 @@ function loadImgs() {
     const src = mobile() && e.m ? e.m : e.d;
     const ab = v.closest('section') || v;
     if (vIO && v.dataset.v !== 'v1' && v.getAttribute('preload') === 'auto' && !v.dataset.src && !vNah.has(ab)) { vIO.observe(ab); return; }
-    if (v.dataset.src !== src) { v.dataset.src = src; v.src = src; if (e.poster) v.poster = e.poster; }
+    if (v.dataset.src !== src) { v.dataset.src = src; v.src = src; const po = mobile() && e.pm ? e.pm : e.poster; if (po) v.poster = po; }
     v.hidden = false;
   });
 }

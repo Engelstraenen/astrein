@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2a0f14">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261208">
 <style>
 /* Unterseite „Ein Tag bei uns“: gleiche CI wie die Hauptseite (Bordeaux, Creme, Glut-Gold), ein durchgehender Film zum Scrollen */
 #day{height:900vh;position:relative}
@@ -116,8 +116,8 @@
 </main>
 <footer class="foot" style="padding-top:60px"><div class="cols"><div><a class="logo" href="./"><b class="firma">ASTREIN</b><span>Tischlerei</span></a><p style="margin-top:14px">Demo-Seite einer erfundenen Tischlerei. Tagesablauf als Beispiel.</p></div><div><a href="./">Die Schublade</a><a href="werkstatt.html">Werkstatt</a></div><div><a href="lernen.html">Was du lernst</a><a href="karriere.html">Karriere &amp; Lohn</a></div></div></footer>
 <div class="demo"><span>Demo · erfundene Tischlerei · Tagesablauf Beispiel</span><button id="demoX" aria-label="Hinweis schließen">✕</button></div>
-<script src="assets/js/media.js"></script>
-<script src="assets/js/sub.js"></script>
+<script src="assets/js/media.js?v=20261208"></script>
+<script src="assets/js/sub.js?v=20261208"></script>
 <script>
 (() => {
 const {$, $$, VID, mobile} = window.SUB;
@@ -135,7 +135,7 @@ const DAY = [
   {t:'15:45', h:'Feierabend.', p:'Räder raus, Sonne tief. Freitags früher.', f:'Freitag 13:00 Schluss', kin:1},
 ];
 const day = $('#day'), nav = $('#arcnav'), cards = $('#cards');
-const films = DAY.map((d, i) => { const v = document.createElement('video'), e = VID['tag' + (i + 1)]; v.muted = true; v.playsInline = true; v.preload = i < 2 ? 'auto' : 'metadata'; if (e) { v.src = mobile() && e.m ? e.m : e.d; if (e.poster) v.poster = e.poster; } $('#films').appendChild(v); return v; });
+const films = DAY.map((d, i) => { const v = document.createElement('video'), e = VID['tag' + (i + 1)]; v.muted = true; v.playsInline = true; v.preload = i < 2 ? 'auto' : 'metadata'; if (e) { v.src = mobile() && e.m ? e.m : e.d; { const po = mobile() && e.pm ? e.pm : e.poster; if (po) v.poster = po; } } $('#films').appendChild(v); return v; });
 const film = films[0];
 cards.innerHTML = DAY.map((d, i) => `<div class="card"><p class="eyebrow">Station ${i + 1} von ${DAY.length}</p><h2>${d.h}</h2><p>${d.p}</p><span class="fact">${d.f}</span></div>`).join('');
 /* Uhr-Bogen 06–16 Uhr */
